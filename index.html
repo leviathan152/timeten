@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="時年牙體技術工作室｜以時間淬鍊工藝，專業假牙製作與數位牙科技術。"
+    />
+    <title>時年｜牙體技術工作室</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* 時年 — 現代商業 × 文青質感 */
+      :root {
+        --bg: #f8f6f2;
+        --bg-elevated: #fffcf7;
+        --ink: #1c1b19;
+        --ink-muted: #5c5854;
+        --ink-faint: #8a8580;
+        --accent: #6b5344;
+        --accent-soft: #a38f7d;
+        --line: rgba(28, 27, 25, 0.08);
+        --hero-mist: rgba(248, 246, 242, 0.92);
+        --font-sans: "Noto Sans TC", system-ui, sans-serif;
+        --font-serif: "Noto Serif TC", "Songti SC", serif;
+        --space-xs: 0.5rem;
+        --space-sm: 1rem;
+        --space-md: 1.5rem;
+        --space-lg: 2.5rem;
+        --space-xl: 4rem;
+        --space-2xl: 6rem;
+        --radius: 2px;
+        --header-h: 4rem;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        font-weight: 400;
+        font-size: 1rem;
+        line-height: 1.75;
+        color: var(--ink);
+        background-color: var(--bg);
+        -webkit-font-smoothing: antialiased;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+        transition: color 0.2s var(--ease);
+      }
+      a:hover {
+        color: var(--ink);
+      }
+      .container {
+        width: min(1120px, 100% - 2.5rem);
+        margin-inline: auto;
+      }
+      .container.narrow {
+        width: min(720px, 100% - 2.5rem);
+      }
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        height: var(--header-h);
+        background: rgba(248, 246, 242, 0.85);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-inner {
+        width: min(1120px, 100% - 2.5rem);
+        margin-inline: auto;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo {
+        font-family: var(--font-serif);
+        font-weight: 700;
+        font-size: 1.35rem;
+        letter-spacing: 0.12em;
+        color: var(--ink);
+      }
+      .logo:hover {
+        color: var(--accent);
+      }
+      .nav-toggle {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+      }
+      .nav-toggle span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: var(--ink);
+        margin-inline: auto;
+        transition: transform 0.25s var(--ease), opacity 0.2s;
+      }
+      .site-nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 2rem;
+      }
+      .site-nav a {
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        color: var(--ink-muted);
+      }
+      .site-nav a:hover {
+        color: var(--accent);
+      }
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: calc(var(--header-h) + var(--space-xl)) var(--space-md)
+          var(--space-xl);
+        overflow: hidden;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 80% 60% at 70% 20%,
+            rgba(163, 143, 125, 0.18),
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 60% 50% at 10% 80%,
+            rgba(107, 83, 68, 0.12),
+            transparent 50%
+          ),
+          linear-gradient(165deg, var(--bg) 0%, #ebe6df 100%);
+        z-index: 0;
+      }
+      .hero-bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        max-width: 36rem;
+      }
+      .hero-eyebrow {
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: var(--accent-soft);
+        margin: 0 0 var(--space-md);
+      }
+      .hero-title {
+        margin: 0 0 var(--space-md);
+        font-family: var(--font-serif);
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .hero-brand {
+        display: block;
+        font-size: clamp(3rem, 12vw, 4.75rem);
+        letter-spacing: 0.2em;
+        margin-right: -0.2em;
+      }
+      .hero-tagline {
+        display: block;
+        font-size: clamp(1rem, 3.5vw, 1.25rem);
+        font-weight: 400;
+        letter-spacing: 0.28em;
+        color: var(--ink-muted);
+        margin-top: var(--space-sm);
+      }
+      .hero-lead {
+        margin: 0 auto var(--space-lg);
+        font-size: 1.05rem;
+        font-weight: 300;
+        color: var(--ink-muted);
+        line-height: 2;
+        max-width: 28em;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+        justify-content: center;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 1.75rem;
+        font-family: var(--font-sans);
+        font-size: 0.875rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        border-radius: var(--radius);
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition:
+          background 0.25s var(--ease),
+          color 0.25s var(--ease),
+          border-color 0.25s var(--ease);
+      }
+      .btn-primary {
+        background: var(--ink);
+        color: var(--bg-elevated);
+        border-color: var(--ink);
+      }
+      .btn-primary:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--ink);
+        border-color: var(--ink);
+      }
+      .btn-ghost:hover {
+        background: var(--ink);
+        color: var(--bg-elevated);
+      }
+      .hero-scroll {
+        position: absolute;
+        bottom: var(--space-lg);
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.65rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+      }
+      .hero-scroll::after {
+        content: "";
+        display: block;
+        width: 1px;
+        height: 40px;
+        margin: var(--space-sm) auto 0;
+        background: linear-gradient(
+          to bottom,
+          var(--accent-soft),
+          transparent
+        );
+      }
+      .section {
+        padding: var(--space-2xl) 0;
+      }
+      .section-head {
+        text-align: center;
+        margin-bottom: var(--space-xl);
+      }
+      .section-label {
+        display: block;
+        font-size: 0.65rem;
+        font-weight: 500;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--accent-soft);
+        margin-bottom: var(--space-sm);
+      }
+      .section-title {
+        font-family: var(--font-serif);
+        font-size: clamp(1.75rem, 4vw, 2.25rem);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        margin: 0 0 var(--space-sm);
+      }
+      .section-desc {
+        margin: 0 auto;
+        max-width: 32em;
+        color: var(--ink-muted);
+        font-weight: 300;
+        font-size: 0.95rem;
+      }
+      .philosophy {
+        background: var(--bg-elevated);
+        border-block: 1px solid var(--line);
+      }
+      .philosophy .section-head {
+        text-align: center;
+      }
+      .philosophy-quote {
+        margin: 0 0 var(--space-xl);
+        padding: 0;
+        border: none;
+        text-align: center;
+      }
+      .philosophy-quote p {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+        font-weight: 400;
+        line-height: 2;
+        color: var(--ink);
+      }
+      .philosophy-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-lg);
+      }
+      .philosophy-card h3 {
+        font-family: var(--font-serif);
+        font-size: 1.1rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        margin: 0 0 var(--space-sm);
+        color: var(--accent);
+      }
+      .philosophy-card p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--ink-muted);
+        line-height: 1.85;
+      }
+      .services {
+        background: var(--bg);
+      }
+      .service-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--line);
+      }
+      .service-list li {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: var(--space-md) var(--space-lg);
+        padding: var(--space-lg) 0;
+        border-bottom: 1px solid var(--line);
+        align-items: start;
+      }
+      .service-num {
+        font-family: var(--font-serif);
+        font-size: 0.85rem;
+        color: var(--accent-soft);
+        letter-spacing: 0.05em;
+        padding-top: 0.2em;
+      }
+      .service-list h3 {
+        margin: 0 0 var(--space-xs);
+        font-size: 1.05rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+      }
+      .service-list p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--ink-muted);
+        font-weight: 300;
+      }
+      .works {
+        background: linear-gradient(180deg, #f0ebe4 0%, var(--bg) 45%);
+      }
+      .works-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-md);
+      }
+      .work-card {
+        margin: 0;
+        background: var(--bg-elevated);
+        border: 1px solid var(--line);
+        overflow: hidden;
+        transition: box-shadow 0.3s var(--ease);
+      }
+      .work-card:hover {
+        box-shadow: 0 24px 48px -24px rgba(28, 27, 25, 0.15);
+      }
+      .work-visual {
+        aspect-ratio: 4 / 5;
+        background-size: cover;
+        background-position: center;
+      }
+      .work-visual--1 {
+        background-image: linear-gradient(
+            145deg,
+            rgba(248, 246, 242, 0.1) 0%,
+            transparent 50%
+          ),
+          linear-gradient(160deg, #d4c4b5 0%, #8b7355 45%, #5c4a3d 100%);
+      }
+      .work-visual--2 {
+        background-image: linear-gradient(
+            145deg,
+            rgba(255, 252, 247, 0.15) 0%,
+            transparent 55%
+          ),
+          linear-gradient(200deg, #c9bfb3 0%, #7d6e62 50%, #3d3632 100%);
+      }
+      .work-visual--3 {
+        background-image: linear-gradient(
+            145deg,
+            rgba(248, 246, 242, 0.12) 0%,
+            transparent 45%
+          ),
+          linear-gradient(180deg, #e8dfd4 0%, #9c8b7a 40%, #4a423c 100%);
+      }
+      .work-card figcaption {
+        padding: var(--space-md);
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+      .work-card strong {
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+      }
+      .work-card span {
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+        font-weight: 300;
+      }
+      .contact {
+        background: var(--bg-elevated);
+        border-top: 1px solid var(--line);
+      }
+      .contact-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-xl);
+        align-items: start;
+      }
+      .contact-intro .section-head {
+        text-align: left;
+        margin-bottom: 0;
+      }
+      .contact-card {
+        padding: var(--space-lg);
+        background: var(--bg);
+        border: 1px solid var(--line);
+      }
+      .contact-details {
+        margin: 0;
+      }
+      .contact-details > div {
+        padding: var(--space-sm) 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .contact-details > div:first-child {
+        padding-top: 0;
+      }
+      .contact-details > div:last-of-type {
+        border-bottom: none;
+      }
+      .contact-details dt {
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--accent-soft);
+        margin-bottom: 0.35rem;
+      }
+      .contact-details dd {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--ink);
+      }
+      .contact-note {
+        margin: var(--space-md) 0 0;
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+        line-height: 1.7;
+      }
+      .site-footer {
+        padding: var(--space-lg) 0;
+        border-top: 1px solid var(--line);
+        background: var(--ink);
+        color: rgba(248, 246, 242, 0.75);
+      }
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-sm);
+      }
+      .footer-brand {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-size: 0.95rem;
+        letter-spacing: 0.15em;
+      }
+      .footer-copy {
+        margin: 0;
+        font-size: 0.75rem;
+        letter-spacing: 0.05em;
+        color: rgba(248, 246, 242, 0.45);
+      }
+      .site-footer a {
+        color: inherit;
+      }
+      @media (max-width: 900px) {
+        .philosophy-grid {
+          grid-template-columns: 1fr;
+          gap: var(--space-md);
+        }
+        .works-grid {
+          grid-template-columns: 1fr;
+        }
+        .contact-layout {
+          grid-template-columns: 1fr;
+        }
+        .contact-intro .section-head {
+          text-align: center;
+        }
+      }
+      @media (max-width: 768px) {
+        .nav-toggle {
+          display: flex;
+        }
+        .site-nav {
+          position: fixed;
+          top: var(--header-h);
+          left: 0;
+          right: 0;
+          background: var(--hero-mist);
+          backdrop-filter: blur(12px);
+          border-bottom: 1px solid var(--line);
+          padding: var(--space-md);
+          transform: translateY(-100%);
+          opacity: 0;
+          visibility: hidden;
+          transition:
+            transform 0.35s var(--ease),
+            opacity 0.3s,
+            visibility 0.3s;
+        }
+        .site-nav.is-open {
+          transform: translateY(0);
+          opacity: 1;
+          visibility: visible;
+        }
+        .site-nav ul {
+          flex-direction: column;
+          gap: 0;
+        }
+        .site-nav li {
+          border-bottom: 1px solid var(--line);
+        }
+        .site-nav a {
+          display: block;
+          padding: var(--space-sm) 0;
+        }
+        body.nav-open {
+          overflow: hidden;
+        }
+        .nav-toggle[aria-expanded="true"] span:nth-child(1) {
+          transform: translateY(8px) rotate(45deg);
+        }
+        .nav-toggle[aria-expanded="true"] span:nth-child(2) {
+          opacity: 0;
+        }
+        .nav-toggle[aria-expanded="true"] span:nth-child(3) {
+          transform: translateY(-8px) rotate(-45deg);
+        }
+      }
+      @media (min-width: 769px) {
+        .site-nav {
+          transform: none !important;
+          opacity: 1 !important;
+          visibility: visible !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#top" class="logo" aria-label="時年 首頁">時年</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="開啟選單"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="主要導覽">
+          <ul>
+            <li><a href="#philosophy">理念</a></li>
+            <li><a href="#services">服務</a></li>
+            <li><a href="#works">作品</a></li>
+            <li><a href="#contact">聯絡</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="hero-eyebrow">Dental Laboratory</p>
+          <h1 class="hero-title">
+            <span class="hero-brand">時年</span>
+            <span class="hero-tagline">牙體技術工作室</span>
+          </h1>
+          <p class="hero-lead">
+            在齒間與歲月之間，我們以精準與溫度，承接每一道微笑的輪廓。
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">預約諮詢</a>
+            <a href="#works" class="btn btn-ghost">瀏覽作品</a>
+          </div>
+        </div>
+        <div class="hero-scroll" aria-hidden="true">
+          <span>Scroll</span>
+        </div>
+      </section>
+
+      <section id="philosophy" class="section philosophy">
+        <div class="container narrow">
+          <header class="section-head">
+            <span class="section-label">Philosophy</span>
+            <h2 class="section-title">我們相信</h2>
+          </header>
+          <blockquote class="philosophy-quote">
+            <p>
+              好的假牙不只是修復，而是讓時間在口中靜靜停駐——舒適、自然、經得起日常。
+            </p>
+          </blockquote>
+          <div class="philosophy-grid">
+            <article class="philosophy-card">
+              <h3>工藝</h3>
+              <p>
+                結合傳統蠟型與數位切削，每一顆牙冠、橋體皆經多道檢驗，符合臨床與美學雙重標準。
+              </p>
+            </article>
+            <article class="philosophy-card">
+              <h3>協作</h3>
+              <p>
+                與診所醫師緊密溝通咬合、鄰接與比色，以患者為中心，讓修復計畫可預期、可延續。
+              </p>
+            </article>
+            <article class="philosophy-card">
+              <h3>誠實</h3>
+              <p>
+                材料來源透明、製程可追溯；我們對品質負責，也對您託付的「那一口牙」負責。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="section services">
+        <div class="container">
+          <header class="section-head">
+            <span class="section-label">Services</span>
+            <h2 class="section-title">服務項目</h2>
+            <p class="section-desc">
+              從單顆修復到全口重建，提供完整牙科技工解決方案。
+            </p>
+          </header>
+          <ul class="service-list">
+            <li>
+              <span class="service-num">01</span>
+              <div>
+                <h3>固定假牙</h3>
+                <p>全瓷冠、貼片、牙橋；依材質與咬合力需求建議最適方案。</p>
+              </div>
+            </li>
+            <li>
+              <span class="service-num">02</span>
+              <div>
+                <h3>活動假牙</h3>
+                <p>局部與全口活動義齒，注重邊緣密合與配戴舒適度。</p>
+              </div>
+            </li>
+            <li>
+              <span class="service-num">03</span>
+              <div>
+                <h3>植牙贗復</h3>
+                <p>客製支台與上部結構，配合系統規格精準製作。</p>
+              </div>
+            </li>
+            <li>
+              <span class="service-num">04</span>
+              <div>
+                <h3>數位流程</h3>
+                <p>口掃檔案接收、設計與 CAM 加工，縮短製作週期、提升精度。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="works" class="section works">
+        <div class="container">
+          <header class="section-head">
+            <span class="section-label">Portfolio</span>
+            <h2 class="section-title">作品與案例</h2>
+            <p class="section-desc">
+              以下為風格示意；實際案例可依合作診所需求於現場或會議中展示。
+            </p>
+          </header>
+          <div class="works-grid">
+            <figure class="work-card">
+              <div class="work-visual work-visual--1" role="img" aria-label="全瓷冠美學修復示意"></div>
+              <figcaption>
+                <strong>全瓷美學</strong>
+                <span>前牙區比色與透光層次</span>
+              </figcaption>
+            </figure>
+            <figure class="work-card">
+              <div class="work-visual work-visual--2" role="img" aria-label="多單位牙橋示意"></div>
+              <figcaption>
+                <strong>連冠橋體</strong>
+                <span>鄰接與咬合協調</span>
+              </figcaption>
+            </figure>
+            <figure class="work-card">
+              <div class="work-visual work-visual--3" role="img" aria-label="植牙贗復示意"></div>
+              <figcaption>
+                <strong>植牙贗復</strong>
+                <span>支台與上部結構</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact">
+        <div class="container contact-layout">
+          <div class="contact-intro">
+            <header class="section-head">
+              <span class="section-label">Contact</span>
+              <h2 class="section-title">聯絡我們</h2>
+              <p class="section-desc">
+                診所合作、技術諮詢或參觀工作室，歡迎透過以下方式與我們聯繫。
+              </p>
+            </header>
+          </div>
+          <div class="contact-card">
+            <dl class="contact-details">
+              <div>
+                <dt>地址</dt>
+                <dd>請替換為實際地址</dd>
+              </div>
+              <div>
+                <dt>電話</dt>
+                <dd><a href="tel:+886-2-0000-0000">02-0000-0000</a></dd>
+              </div>
+              <div>
+                <dt>電子郵件</dt>
+                <dd>
+                  <a href="mailto:hello@shinian-lab.example">hello@shinian-lab.example</a>
+                </dd>
+              </div>
+              <div>
+                <dt>營業時間</dt>
+                <dd>週一至週五 09:00–18:00（例假日請事先預約）</dd>
+              </div>
+              <div>
+                <dt>LINE 官方帳號</dt>
+                <dd>@shinian_lab（請替換為實際 ID）</dd>
+              </div>
+            </dl>
+            <p class="contact-note">
+              首次合作請附診所名稱與聯絡窗口，我們將於兩個工作天內回覆。
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-brand">時年 牙體技術工作室</p>
+        <p class="footer-copy">© <span id="year"></span> 時年 All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var yearEl = document.getElementById("year");
+        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+        var toggle = document.querySelector(".nav-toggle");
+        var nav = document.getElementById("site-nav");
+        if (!toggle || !nav) return;
+
+        function setOpen(open) {
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          toggle.setAttribute("aria-label", open ? "關閉選單" : "開啟選單");
+          nav.classList.toggle("is-open", open);
+          document.body.classList.toggle("nav-open", open);
+        }
+
+        toggle.addEventListener("click", function () {
+          var open = toggle.getAttribute("aria-expanded") === "true";
+          setOpen(!open);
+        });
+
+        nav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            setOpen(false);
+          });
+        });
+
+        window.addEventListener("resize", function () {
+          if (window.matchMedia("(min-width: 769px)").matches) setOpen(false);
+        });
+      })();
+    </script>
+  </body>
+</html>
